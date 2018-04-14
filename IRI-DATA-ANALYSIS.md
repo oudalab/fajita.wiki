@@ -76,6 +76,23 @@ fast coding achievement: 207/20095 records is from fast coding.
 ... )
 [ { "count" : 207 } ]
 
+from englishDictionary translation 5696/20095
+> db.sourcedictionaries.group(
+...    {
+...      key: {  },
+...      cond: { userName:/existEnglishDictionary/ },
+... 
+...      reduce: function( curr, result ) {
+...                  result.count+=1;
+...              },
+...      initial: { count:0}
+...     
+...    }
+... )
+[ { "count" : 5696 } ]
+
+from the normal interface it is 20095-5696-207-4592=9600 are from the normal interface.
+
 
 ```
 
