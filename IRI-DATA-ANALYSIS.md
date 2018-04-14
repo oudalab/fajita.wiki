@@ -91,8 +91,8 @@ from englishDictionary translation 5696/20095
 ... )
 [ { "count" : 5696 } ]
 
-from the normal interface it is 20095-5696-207-4592=9600 are from the normal interface.
-
+from the normal interface, it is 20095-5696-207-4592=
+9600/20095 are from the normal interface.
 
 ```
 
