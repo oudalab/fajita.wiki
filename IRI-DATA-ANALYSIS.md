@@ -29,5 +29,12 @@ db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
 7384
 ```
 
+### confident and unconfident verbs: (false means it is confident)
+```
+> db.verbdictionaries.find({"confidenceFlag":false}).count();
+1607
+> db.verbdictionaries.find({"confidenceFlag":true}).count();
+21
+```
 
 
