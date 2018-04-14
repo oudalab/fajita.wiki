@@ -28,8 +28,8 @@ db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
 7384
 ```
 
-```
 ### total time spend for wiki coding
+```
 > db.wikientity.group(
 ...    {
 ...      key: {  },
