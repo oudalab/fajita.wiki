@@ -31,6 +31,7 @@ db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
 
 ### confident and unconfident verbs: (false means it is confident)
 ```
+for verbs we did not track the editBy user, so we can not see how many recordshas been updated. :(
 > db.verbdictionaries.find({"confidenceFlag":false}).count();
 1607
 > db.verbdictionaries.find({"confidenceFlag":true}).count();
