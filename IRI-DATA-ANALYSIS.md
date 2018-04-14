@@ -21,6 +21,12 @@ db.fast_per_entities.group(
 		"average" : 55.60409313725492
 	}
 ]
+```
+### No of records has been touch for fast coding
+```
+db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
+7384
+```
 
 ```
 ### total time spend for wiki coding
@@ -106,12 +112,7 @@ and the time spend group by each person on wiki data coding.
 		"average" : 104.5465
 	}
 ]
-```
-### No of records has been touch for fast coding
-```
-db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
-7384
-```
+
 
 ### confident and unconfident verbs: (false means it is confident)
 ```
