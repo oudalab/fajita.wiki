@@ -36,5 +36,23 @@ db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
 > db.verbdictionaries.find({"confidenceFlag":true}).count();
 21
 ```
+### noun actors analysis 
+```
+437 records has been retagged or fixed by somebody else (it used to be unconfident)
+> db.sourcedictionaries.find( { editByName: { $exists: true } } ).count()
+437
+
+20095 records has been tagged for normal,fast and wiki interface all together.
+> db.sourcedictionaries.find({}).count()
+20095
+
+among all the records tagged we have 20018 records being confident tagging
+> db.sourcedictionaries.find({"confidenceFlag":false}).count()
+20018
+
+we have 77 records that need some admin user or peer coders to fix.
+> db.sourcedictionaries.find({"confidenceFlag":true}).count()
+77
+```
 
 
