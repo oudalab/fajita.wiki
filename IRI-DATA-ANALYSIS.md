@@ -1,25 +1,24 @@
 ### average time spend on each "real person" record using fast coding.
 ```
 db.fast_per_entities.group(
-   {
-     key: {  },
-     cond: { person:true },
-
-     reduce: function( curr, result ) {
-                 result.total += curr.timespend;
-                 result.count+=1;
-                 result.average=result.total/result.count
-             },
-     initial: { total : 0,count:0,average:0 }
-    
-   }
-)
-in seconds.
+...    {
+...      key: {  },
+...      cond: { person:true, timespend:{"$gt":0} },
+... 
+...      reduce: function( curr, result ) {
+...                  result.total += curr.timespend;
+...                  result.count+=1;
+...                  result.average=result.total/result.count
+...              },
+...      initial: { total : 0,count:0,average:0 }
+...     
+...    }
+... )
 [
 	{
 		"total" : 11343.235000000004,
-		"count" : 367,
-		"average" : 30.90799727520437
+		"count" : 204,
+		"average" : 55.60409313725492
 	}
 ]
 
@@ -178,8 +177,18 @@ from englishDictionary translation 5696/20095
 
 from the normal interface, it is 20095-5696-207-4592=
 9600/20095 are from the normal interface.
-
 ```
+
+### Note1: we have 2459 wiki entities coded and each wiki entity may contain several roles, and each role count as a source dictionary record, and 2459 wiki entity corresponding to 4592 roles (source actors), on average 
+each entity has 4592/2559=1.86 roles
+
+Note2: the average time spend calculate above: 376 seconds is the time taken for each entity and for each role,
+that will be like 376/1.86=202 seconds taken.
+
+Note3: the average time spend we calculated on fast coding is 55.60 seconds, that is for each role.
+
+
+
 
 
 
