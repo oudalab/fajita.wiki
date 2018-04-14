@@ -1,4 +1,4 @@
-# get the average time spend on each real "person record" using fast coding.
+### average time spend on each "real person" record using fast coding.
 ```
 db.fast_per_entities.group(
    {
@@ -23,7 +23,7 @@ in seconds.
 	}
 ]
 ```
-# No of records has been touch for fast coding
+### No of records has been touch for fast coding
 ```
 db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
 7384
