@@ -22,6 +22,91 @@ in seconds.
 		"average" : 30.90799727520437
 	}
 ]
+
+```
+### total time spend for wiki coding
+```
+> db.wikientity.group(
+...    {
+...      key: {  },
+...      cond: { },
+... 
+...      reduce: function( curr, result ) {
+...                  result.total += curr.timespend;
+...                  result.count+=1;
+...                  result.average=result.total/result.count
+...              },
+...      initial: { total : 0,count:0,average:0 }
+...     
+...    }
+... )
+[
+	{
+		"total" : 926289.6780000007,
+		"count" : 2459,
+		"average" : 376.6936470109803
+	}
+]
+
+and the time spend group by each person on wiki data coding.
+> db.wikientity.group(
+...    {
+...      key: {userid:1  },
+...      cond: { },
+... 
+...      reduce: function( curr, result ) {
+...                  result.total += curr.timespend;
+...                  result.count+=1;
+...                  result.average=result.total/result.count
+...              },
+...      initial: { total : 0,count:0,average:0 }
+...     
+...    }
+... )
+[
+	{
+		"userid" : "5a6665e492c743460a90fda8",
+		"total" : 39687.682000000015,
+		"count" : 351,
+		"average" : 113.07031908831914
+	},
+	{
+		"userid" : "5881fa7b20daf4a136e88a43",
+		"total" : 665749.326,
+		"count" : 1156,
+		"average" : 575.9077214532872
+	},
+	{
+		"userid" : "5a67e18bba25a2f409ef6dec",
+		"total" : 46689.282999999974,
+		"count" : 236,
+		"average" : 197.83594491525412
+	},
+	{
+		"userid" : "58075bfa341fa14d41ea397c",
+		"total" : 144888.63900000005,
+		"count" : 602,
+		"average" : 240.67880232558147
+	},
+	{
+		"userid" : null,
+		"total" : 22255.83499999999,
+		"count" : 80,
+		"average" : 278.19793749999985
+	},
+	{
+		"userid" : "5a938c5f05e4a4c00c45f802",
+		"total" : 6600.726999999999,
+		"count" : 30,
+		"average" : 220.02423333333329
+	},
+	{
+		"userid" : "",
+		"total" : 418.186,
+		"count" : 4,
+		"average" : 104.5465
+	}
+]
 ```
 ### No of records has been touch for fast coding
 ```
@@ -95,5 +180,6 @@ from the normal interface, it is 20095-5696-207-4592=
 9600/20095 are from the normal interface.
 
 ```
+
 
 
