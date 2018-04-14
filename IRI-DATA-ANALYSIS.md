@@ -54,6 +54,29 @@ among all the records tagged we have 20018 records being confident tagging
 we have 77 records that need some admin user or peer coders to fix.
 > db.sourcedictionaries.find({"confidenceFlag":true}).count()
 77
+
+wiki coding achievement: 4592/20095
+> db.sourcedictionaries.aggregate( [
+... { $match : {"userName":/wikicoding/} },
+... { $group : { _id : null,count:{$sum:1}} } ] )
+{ "_id" : null, "count" : 4592 }
+
+fast coding achievement: 207/20095 records is from fast coding.
+ db.sourcedictionaries.group(
+...    {
+...      key: {  },
+...      cond: { userName:/fastcoding/ },
+... 
+...      reduce: function( curr, result ) {
+...                  result.count+=1;
+...              },
+...      initial: { count:0}
+...     
+...    }
+... )
+[ { "count" : 207 } ]
+
+
 ```
 
 
