@@ -14,5 +14,14 @@ db.fast_per_entities.group(
     
    }
 )
+in seconds.
+[
+	{
+		"total" : 11343.235000000004,
+		"count" : 367,
+		"average" : 30.90799727520437
+	}
+]
 ```
+
 
