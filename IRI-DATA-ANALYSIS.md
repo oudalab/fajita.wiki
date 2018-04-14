@@ -30,7 +30,6 @@ db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
 
 ```
 ### total time spend for wiki coding
-```
 > db.wikientity.group(
 ...    {
 ...      key: {  },
@@ -54,6 +53,7 @@ db.fast_per_entities.find({taggingtime:{$ne:null}}).count()
 ]
 
 and the time spend group by each person on wiki data coding.
+
 > db.wikientity.group(
 ...    {
 ...      key: {userid:1  },
@@ -112,7 +112,7 @@ and the time spend group by each person on wiki data coding.
 		"average" : 104.5465
 	}
 ]
-
+```
 
 ### confident and unconfident verbs: (false means it is confident)
 ```
